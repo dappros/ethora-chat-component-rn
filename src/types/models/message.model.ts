@@ -13,6 +13,9 @@ export interface IMessage {
   coinsInMessage?: string | number;
   numberOfReplies?: number[] | number;
   isSystemMessage?: string;
+  /** Structured system events from the sender; absent on older messages. */
+  systemEvent?: 'join' | 'leave' | 'narration';
+  systemActor?: 'agent' | 'user' | 'system';
   isMediafile?: string;
   locationPreview?: string;
   mimetype?: string;

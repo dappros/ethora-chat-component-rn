@@ -95,6 +95,8 @@ const PERSISTED_MESSAGE_FIELDS: (keyof IMessage)[] = [
   'timestamp',
   'roomJid',
   'isSystemMessage',
+  'systemEvent',
+  'systemActor',
   'isMediafile',
   'isDeleted',
   'isEdited',

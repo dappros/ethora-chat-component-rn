@@ -12,6 +12,11 @@
 import { createMessageFromXml } from '../src/helpers/createMessageFromXml';
 
 describe('createMessageFromXml — wrapped convention (MAM history)', () => {
+  it('preserves typed system events from the stanza', async () => {
+    const msg = await createMessageFromXml({ data: { isSystemMessage: 'true', systemEvent: 'join', systemActor: 'agent' }, id: '1', body: 'Agent joined', roomJid: 'r@h' } as any);
+    expect(msg.systemEvent).toBe('join');
+    expect(msg.systemActor).toBe('agent');
+  });
   it('flattens the inner <data> attrs onto the outer fields', async () => {
     const msg = await createMessageFromXml({
       data: {
