@@ -13,9 +13,11 @@
  *   <ReduxWrapper config={{userLogin: {enabled: true, user: defaultUser}}} />
  */
 import React from 'react';
+import { LogBox } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppLoginChatsRn from './AppLoginChatsRn';
 import AppUnreadRepro from './AppUnreadRepro';
+import { CommunityApp } from './src/community';
 // import AppLoginChatsRn from './AppLoginChatsRn';
 
 // Hermes/RN error reporter — log full stack so we can find the
@@ -38,7 +40,19 @@ if (ErrorUtils && !(global as any).__claudeErrTrap) {
   });
 }
 
+// `EXPO_PUBLIC_COMMUNITY_DEMO=1 npx expo start --clear` boots the community
+// demo (mock data, no backend) instead of the chat testbed. Expo inlines the
+// value at bundle time, so changing it needs a Metro restart with --clear.
+const COMMUNITY_DEMO = process.env.EXPO_PUBLIC_COMMUNITY_DEMO === '1';
+// Dev warnings would paint over the tab bar in a screen recording.
+if (COMMUNITY_DEMO) {
+  LogBox.ignoreAllLogs(true);
+}
+
 function App(): React.JSX.Element {
+  if (COMMUNITY_DEMO) {
+    return <CommunityApp autoplay={process.env.EXPO_PUBLIC_COMMUNITY_AUTOPLAY === '1'} />;
+  }
   return (
     <SafeAreaProvider>
       {/* <AppUnreadRepro /> */}
