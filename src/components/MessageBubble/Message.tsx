@@ -39,6 +39,10 @@ import MessageTranslate from './MessageTranslate';
 import { isUnresolvedSenderId } from '../../helpers/isUnresolvedSenderId';
 import TranslatedMessageBody from './TranslatedMessageBody';
 import {
+  MachineTranslationNotice,
+  showsMachineTranslationNotice,
+} from './MachineTranslationNotice';
+import {
   useMessageTranslation,
   useRerenderAt,
 } from '../../hooks/useMessageTranslation';
@@ -707,6 +711,10 @@ const Message: React.FC<MessageProps> = ({ message, isUser, isReply }) => {
                   <Text>{messageText}</Text>
                 )}
               </CustomMessageText>
+              {showInlineTranslation &&
+                showsMachineTranslationNotice(config) && (
+                  <MachineTranslationNotice />
+                )}
               {showPendingTranslation && (
                 <Text
                   testID="message-translating"

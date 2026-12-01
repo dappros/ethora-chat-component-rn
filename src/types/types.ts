@@ -887,6 +887,15 @@ export interface IConfig {
      */
     showLanguageList?: boolean;
     /**
+     * Shows a small "Machine translation · may contain errors" line under
+     * every translated message (auto mode: under the translated text; manual
+     * mode: between the translation and "Show original"), in the reader's
+     * interface language. Defaults to true; set to false to hide it. The
+     * text can be overridden per language through `i18n.strings` under the
+     * key `translation.machineNotice`.
+     */
+    showMachineTranslationNotice?: boolean;
+    /**
      * The languages the install can translate into: pass the
      * `translateLanguages` field of `GET /v1/apps/get-config` as-is
      * (e.g. ["en-CA", "fr-CA", "es-US"]). It drives every chat-language

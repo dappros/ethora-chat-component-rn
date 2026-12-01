@@ -506,6 +506,45 @@ describe('the bubble', () => {
     await act(async () => tree.unmount());
   });
 
+  it('auto mode: the machine translation notice comes with the translation, not before', async () => {
+    const NOTICE = 'Machine translation · may contain errors';
+    const message = pendingMessage(archiveIdAt(Date.now()));
+    const view = (msg: any) => (
+      <Provider store={store}>
+        <Message message={msg} isUser={false} isReply={false} />
+      </Provider>
+    );
+    let tree!: renderer.ReactTestRenderer;
+    await act(async () => {
+      tree = renderer.create(view(message));
+    });
+    expect(textsOf(tree)).not.toContain(NOTICE);
+
+    await act(async () => tree.update(view(translatedVersion(message))));
+    const shown = textsOf(tree);
+    expect(shown.indexOf(NOTICE)).toBeGreaterThan(shown.indexOf(FRENCH));
+    expect(shown.indexOf(FRENCH)).toBeGreaterThanOrEqual(0);
+    await act(async () => tree.unmount());
+  });
+
+  it('auto mode: no machine translation notice when the host turns it off', async () => {
+    await resetStore({
+      translates: { enabled: true, readerLocale: READER, showMachineTranslationNotice: false },
+    } as Partial<IConfig>);
+    const message = translatedVersion(pendingMessage(archiveIdAt(Date.now())));
+    let tree!: renderer.ReactTestRenderer;
+    await act(async () => {
+      tree = renderer.create(
+        <Provider store={store}>
+          <Message message={message} isUser={false} isReply={false} />
+        </Provider>
+      );
+    });
+    expect(textsOf(tree)).toContain(FRENCH);
+    expect(textsOf(tree)).not.toContain('Machine translation · may contain errors');
+    await act(async () => tree.unmount());
+  });
+
   it('auto mode: never on the reader’s own message', async () => {
     const message = pendingMessage(archiveIdAt(Date.now()));
     let tree!: renderer.ReactTestRenderer;

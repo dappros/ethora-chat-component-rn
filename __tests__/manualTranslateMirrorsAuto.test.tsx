@@ -239,3 +239,43 @@ describe('manual translate mirrors auto', () => {
     });
   });
 });
+
+describe('machine translation notice (manual mode)', () => {
+  const NOTICE = 'Machine translation · may contain errors';
+  const FRENCH = 'salut, ce message est en anglais';
+
+  it('sits between the revealed translation and "Show original", and goes with it', async () => {
+    const tree = await render(translated);
+    expect(textsOf(tree)).not.toContain(NOTICE);
+
+    await tapLink(tree, 'Translate');
+    const shown = textsOf(tree);
+    const translation = shown.indexOf(FRENCH);
+    const notice = shown.indexOf(NOTICE);
+    const showOriginal = shown.indexOf('Show original');
+    expect(translation).toBeGreaterThanOrEqual(0);
+    expect(notice).toBeGreaterThan(translation);
+    expect(showOriginal).toBeGreaterThan(notice);
+
+    await tapLink(tree, 'Show original');
+    expect(textsOf(tree)).not.toContain(NOTICE);
+
+    await act(async () => {
+      tree.unmount();
+    });
+  });
+
+  it('is not shown when the host turns it off', async () => {
+    const tree = await render(translated, {
+      translates: { enabled: true, showMachineTranslationNotice: false },
+    } as Partial<IConfig>);
+    await tapLink(tree, 'Translate');
+    const shown = textsOf(tree);
+    expect(shown).toContain(FRENCH);
+    expect(shown).not.toContain(NOTICE);
+
+    await act(async () => {
+      tree.unmount();
+    });
+  });
+});

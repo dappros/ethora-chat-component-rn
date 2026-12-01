@@ -2,6 +2,10 @@ import React, { FC, useCallback, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { IConfig, IMessage } from '../../types/types';
 import { CustomDivider } from './CustomDivider';
+import {
+  MachineTranslationNotice,
+  showsMachineTranslationNotice,
+} from './MachineTranslationNotice';
 import { CustomMessageText } from '../styled/StyledComponents';
 import { useT } from '../../i18n/useT';
 import { toBaseLanguage } from '../../i18n/strings';
@@ -150,6 +154,7 @@ const MessageTranslate: FC<MessageTranslateProps> = ({
         }
       />
       <CustomMessageText colorUser="">{translatedText}</CustomMessageText>
+      {showsMachineTranslationNotice(config) && <MachineTranslationNotice />}
       {renderLink(t('action.showOriginal'), onHide)}
     </View>
   );
