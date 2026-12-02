@@ -617,10 +617,12 @@ export class XmppClient {
     this.clientAlreadyStopped = false;
     try {
       const devServer = this.devServer || DEFAULT_DEV_SERVER;
-      const url = `wss://${devServer}/ws`;
+      // A host name means wss://<host>/ws; a full ws:// or wss:// URL (a local
+      // or self-hosted stack) is used as it is.
+      const url = /^wss?:\/\//.test(devServer) ? devServer : `wss://${devServer}/ws`;
       this.service = url;
       this.host =
-        this.xmppSettings?.host || url.match(/wss:\/\/([^:/]+)/)?.[1] || '';
+        this.xmppSettings?.host || url.match(/wss?:\/\/([^:/]+)/)?.[1] || '';
       this.conference =
         this.xmppSettings?.conference || `conference.${this.host}`;
       this.status = 'connecting';
