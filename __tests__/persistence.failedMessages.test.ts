@@ -297,6 +297,14 @@ describe('persistence -- failedMessages write + read', () => {
 // ---------------------------------------------------------------------
 
 describe('reconstructFailedMessagePayload', () => {
+  it("treats isReply 'false' (stanza string) as a main-channel message", () => {
+    const base = { id: 'm', body: 'hi', roomJid: 'r@h', date: '2026-06-01T10:00:00Z', pending: true };
+    const notReply = reconstructFailedMessagePayload({ ...base, isReply: 'false' } as IMessage, 'r@h');
+    const reply = reconstructFailedMessagePayload({ ...base, isReply: 'true' } as IMessage, 'r@h');
+    expect((notReply as any).isReply).toBe(false);
+    expect((reply as any).isReply).toBe(true);
+  });
+
   it('reconstructs a text payload from a persisted pending message', () => {
     const message = {
       id: 'send-text-message-1',

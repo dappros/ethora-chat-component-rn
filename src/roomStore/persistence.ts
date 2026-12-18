@@ -443,7 +443,9 @@ export function reconstructFailedMessagePayload(
   roomJID: string
 ): FailedMessagePayload | null {
   if (!message?.id || !roomJID) {return null;}
-  const isReply = !!message.isReply;
+  // isReply may be the string 'false' from a stanza; !!'false' is true and
+  // would retry a main-channel message as a hidden thread reply.
+  const isReply = message.isReply === true || message.isReply === 'true';
   const isChecked = message.showInChannel === 'true';
   const mainMessage = message.mainMessage;
   if (message.isMediafile === 'true') {
